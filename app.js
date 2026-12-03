@@ -59,7 +59,8 @@ function shuffleQuestions(array) {
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
 
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    [shuffled[i], shuffled[j]] =
+      [shuffled[j], shuffled[i]];
   }
 
   return shuffled;
@@ -69,24 +70,14 @@ function shuffleQuestions(array) {
 function startQuiz() {
   const bank = questions[selectedSubject][selectedDifficulty];
 
-  if (!bank || bank.length === 0) {
-    alert("この条件の問題がありません。");
-    return;
-  }
-
-  // 10問をランダムに選ぶ
-  // 問題が10問未満の場合は、ある問題を重複させずに全問出題
+  // 30問からランダムに10問選ぶ
   quizQuestions = shuffleQuestions(bank).slice(0, 10);
 
-  currentQuestionIndex = 0;
+  currentQuestion = 0;
   correctCount = 0;
-  answered = false;
-
-  document.getElementById("quizSubject").textContent = selectedSubject;
-  document.getElementById("quizDifficulty").textContent = selectedDifficulty;
 
   showScreen("quizScreen");
-  showQuestion();
+  displayQuestion();
 }
 
 // 問題表示
