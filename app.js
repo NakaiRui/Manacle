@@ -73,11 +73,11 @@ function startQuiz() {
   // 30問からランダムに10問選ぶ
   quizQuestions = shuffleQuestions(bank).slice(0, 10);
 
-  currentQuestion = 0;
+  currentQuestionIndex = 0;
   correctCount = 0;
 
   showScreen("quizScreen");
-  displayQuestion();
+  showQuestion();
 }
 
 // 問題表示
@@ -146,8 +146,9 @@ function checkAnswer(button, choice, question) {
 
   const explanation = document.getElementById("explanation");
 
-  explanation.textContent =
-    `正解：${question.a}\n${question.explain}`;
+  // 正解と解説の間に空白を入れる
+  explanation.innerHTML =
+    `正解：${question.a}<br><br>${question.explain}`;
 
   explanation.classList.remove("hidden");
 
